@@ -1,10 +1,10 @@
 """
-Compare probability calibration: uncalibrated RF vs isotonic-calibrated RF vs logistic regression.
+Olasılık kalibrasyonu karşılaştırması: kalibrasyonsuz RF, isotonic RF, lojistik regresyon.
 
-Run from project root:
+Proje kökünden:
     python -m src.run_calibration_study
 
-Writes reports/figures/calibration_comparison_study.png and prints Brier / log-loss.
+Çıktı: reports/figures/calibration_comparison_study.png ve Brier / log-loss değerleri.
 """
 from pathlib import Path
 
@@ -19,7 +19,7 @@ def main():
     root = Path(__file__).resolve().parent.parent
     data_path = root / "data" / "diabetes.csv"
     if not data_path.exists():
-        raise FileNotFoundError(f"Dataset not found: {data_path}")
+        raise FileNotFoundError(f"Veri seti bulunamadı: {data_path}")
 
     X_train, X_test, y_train, y_test, _ = load_and_clean(str(data_path))
 
@@ -43,7 +43,7 @@ def main():
         "Logistic regression": proba_lr,
     }
 
-    print("Calibration metrics (hold-out test set):")
+    print("Kalibrasyon metrikleri (ayrılmış test kümesi):")
     for name, p in curves.items():
         m = calibration_metrics(y_test, p)
         print(
@@ -55,7 +55,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "calibration_comparison_study.png"
     plot_calibration_comparison(y_test, curves, str(out_path))
-    print(f"Saved calibration plot: {out_path}")
+    print(f"Kalibrasyon grafiği kaydedildi: {out_path}")
 
 
 if __name__ == "__main__":

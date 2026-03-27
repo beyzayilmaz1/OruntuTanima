@@ -1,28 +1,29 @@
 # OruntuTanima
 
-*Clinical Diabetes Risk Assessment with Interpretable Machine Learning*
+*Yorumlanabilir makine öğrenmesi ile klinik diyabet risk değerlendirmesi*
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://harsh782patel-clinical-diabete-diabetes-streamlit-appapp-d8l0bl.streamlit.app/)
 
-![Diabetes Prediction Visualization](reports/shap_summary.png)  
-*Example of model interpretability using SHAP values*
+![Diyabet tahmini görselleştirmesi](reports/shap_summary.png)  
+*SHAP değerleriyle model yorumlanabilirliği örneği*
 
-## Overview
-This project develops a machine learning system to predict diabetes risk using clinical measurements from the Pima Indians Diabetes dataset. The solution focuses on interpretability and clinical relevance, providing not just predictions but also explanations for each prediction to support medical decision-making.
+## Genel bakış
 
-**Live Deployment**: [Clinical Diabetes Risk Assessment App](https://harsh782patel-clinical-diabete-diabetes-streamlit-appapp-d8l0bl.streamlit.app/)
+Bu proje, Pima Indians Diyabet veri setindeki klinik ölçümlerle diyabet riskini tahmin eden bir makine öğrenmesi sistemidir. Yalnızca tahmin değil; her tahmin için açıklamalar sunarak tıbbi karar desteğine odaklanır.
 
-**Key Features**:
-- **Clinical Web Application**: Interactive Streamlit dashboard for risk assessment
-- **Interpretable AI**: SHAP values for prediction explanations
-- **Clinical Recommendations**: Personalized guidance based on risk level
-- **BMI Calculator**: Integrated tool for body mass index calculation
-- **Deployment-Ready Pipeline**: End-to-end processing from raw data to prediction
+**Canlı örnek uygulama**: [Clinical Diabetes Risk Assessment App](https://harsh782patel-clinical-diabete-diabetes-streamlit-appapp-d8l0bl.streamlit.app/)
 
-**App Screenshot**:  
+**Öne çıkanlar**:
+- **Klinik web uygulaması**: Risk değerlendirmesi için etkileşimli Streamlit paneli (yerelde Türkçe arayüz)
+- **Yorumlanabilir yapay zekâ**: Tahmin açıklamaları için SHAP
+- **Klinik öneriler**: Risk düzeyine göre kişiselleştirilmiş yönlendirme
+- **VKİ hesaplayıcı**: Vücut kitle indeksi hesaplama
+- **Dağıtıma hazır boru hattı**: Ham veriden tahmine uçtan uca işleme
 
-![Streamlit App Screenshot](app-screenshot.png)  
-*Interactive clinical dashboard for diabetes risk assessment*
+**Uygulama ekran görüntüsü**:
+
+![Streamlit uygulaması](app-screenshot.png)  
+*Diyabet risk değerlendirmesi için etkileşimli panel*
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff)](#)
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)](#)
@@ -32,116 +33,101 @@ This project develops a machine learning system to predict diabetes risk using c
 [![Scikit-learn](https://img.shields.io/badge/-scikit--learn-%23F7931E?logo=scikit-learn&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Features
+## Özellikler
 
-### Clinical Web Application
-- **Interactive Dashboard**: User-friendly interface for clinical data entry
-- **Risk Visualization**: Medical-grade risk assessment scale
-- **BMI Calculator**: Built-in tool to calculate body mass index
-- **Clinical Definitions**: Detailed explanations of medical parameters
-- **Personalized Recommendations**: Actionable guidance based on risk level
-- **Cloud Deployment**: Accessible via web browser
+### Klinik web uygulaması
+- **Etkileşimli panel**: Klinik veri girişi için kullanıcı dostu arayüz
+- **Risk görselleştirmesi**: Renk kodlu risk ölçeği
+- **VKİ hesaplama**: Dahili vücut kitle indeksi aracı
+- **Tanımlar**: Tıbbi parametrelerin açıklamaları
+- **Kişiselleştirilmiş öneriler**: Risk seviyesine göre yönlendirme
+- **Bulut / yerel**: Tarayıcıdan erişim
 
-### Machine Learning
-- **Clinical Feature Engineering**: Domain-specific feature creation like Glucose-BMI interaction
-- **Interpretable AI**: SHAP values for prediction explanations
-- **Threshold Optimization**: Balanced precision/recall for medical context
-- **Deployment-Ready Pipeline**: End-to-end processing from raw data to prediction
-- **Model Comparison**: Random Forest vs. XGBoost vs. Ensemble methods
-- **Comprehensive Evaluation**: ROC curves, precision-recall analysis, feature importance
+### Makine öğrenmesi
+- **Klinik özellik mühendisliği**: Örneğin Glukoz–VKİ etkileşimi
+- **Yorumlanabilir yapay zekâ**: SHAP ile açıklamalar
+- **Eşik optimizasyonu**: Tıbbi bağlam için duyarlılık / kesinlik dengesi
+- **Uçtan uca boru hattı**: Ön işlemeden tahmine
+- **Model karşılaştırması**: Random Forest, XGBoost, topluluk yöntemleri
+- **Değerlendirme**: ROC, kesinlik–duyarlılık eğrileri, özellik önemleri
+- **Olasılık kalibrasyonu**: Brier skoru, güvenilirlik eğrileri (`src/probability_calibration.py`, `src/run_calibration_study.py`)
 
-## Installation
+## Kurulum
 
-1. Clone repository:
+1. Depoyu klonlayın:
 ```bash
-git clone https://github.com/harsh782patel/Clinical-Diabetes-Risk-Assessment-with-Interpretable-Machine-Learning.git
-cd Clinical-Diabetes-Risk-Assessment-with-Interpretable-Machine-Learning
+git clone https://github.com/beyzayilmaz1/OruntuTanima.git
+cd OruntuTanima
 ```
-> **Note**: Dataset contains biologically implausible zeros (e.g., Glucose=0). These are automatically handled as missing values during preprocessing.
+> **Not**: Veri setinde biyolojik olarak anlamsız sıfırlar (ör. Glukoz=0) bulunur. Ön işlemede bunlar eksik değer olarak ele alınır.
 
-2. Install dependencies:
+2. Bağımlılıkları yükleyin:
 ```bash
-pip install -r requirements.txt
+pip install -r diabetes-streamlit-app/requirements.txt
 ```
+Geliştirme ve eğitim için ek olarak: `pytest`, `xgboost`, `seaborn` (isteğe bağlı).
 
-## Usage
-### Using the Deployed Application
-Access the live clinical dashboard directly:
-[Clinical Diabetes Risk Assessment App](https://harsh782patel-clinical-diabete-diabetes-streamlit-appapp-d8l0bl.streamlit.app/)
+## Kullanım
 
-The application provides:
-- Interactive input of clinical parameters
-- Real-time diabetes risk assessment
-- Visual risk scale with color-coded categories
-- Clinical recommendations based on risk level
-- Feature importance analysis
-
-### Running Locally
-Launch the clinical dashboard:
+### Yerel Streamlit (Türkçe arayüz)
+Önce model dosyalarını oluşturun (yoksa):
+```bash
+python diabetes-streamlit-app/build_model.py
+```
+Ardından uygulamayı başlatın:
 ```bash
 cd diabetes-streamlit-app
 streamlit run app.py
 ```
 
-### Running the Full Analysis
-Execute the Jupyter notebook for complete EDA, modeling and evaluation:
+### Tam analiz
+EDA, modelleme ve değerlendirme için Jupyter defteri:
 ```bash
-jupyter notebook notebooks/Diabetes_Prediction.ipynb
+jupyter notebook notebooks/diabetes-prediction.ipynb
 ```
 
-### Making Predictions
-Use the trained model to assess diabetes risk:
-
+### Tahmin (Python)
 ```python
-from src.predict import predict_diabetes
+from src.predict import DiabetesPredictor
 
-# Sample patient data: [Pregnancies, Glucose, BP, SkinThickness, Insulin, BMI, DPF, Age]
-patient_data = [7, 159, 64, 29, 125, 27.4, 0.294, 40]
-
-risk_score = predict_diabetes(patient_data)
-print(f"Diabetes probability: {risk_score:.1%}")
-
-# Output: Diabetes probability: 76.0%
-
+predictor = DiabetesPredictor("models/diabetes_random_forest.pkl")
+patient = {
+    "Pregnancies": 2, "Glucose": 120, "BloodPressure": 70,
+    "SkinThickness": 20, "Insulin": 100, "BMI": 26.2,
+    "DiabetesPedigreeFunction": 0.5, "Age": 35,
+}
+risk = predictor.predict(patient)
+print(f"Diyabet olasılığı: {risk:.1%}")
 ```
 
-### Training from Scratch
-Retrain the model with custom parameters:
+### Model eğitimi
 ```bash
-python src/train.py --n_estimators 300 --max_depth 15
+python src/train.py --model random_forest --output models/
+python src/train.py --model logistic_regression --output models/
+python src/train.py --model random_forest --calibrate isotonic --output models/
 ```
 
-## Key Results
-### Web Application Features
-![Web Application Features](webapp-features.png) 
-*Clinical dashboard with input parameters, risk visualization, recommendations*
+### Kalibrasyon karşılaştırması
+```bash
+python -m src.run_calibration_study
+```
 
-### Model Performance Comparison
-| Model          | ROC-AUC | Accuracy | Precision | Recall | F1-Score |
-|----------------|---------|----------|-----------|--------|----------|
-| **XGBoost**    | 0.85    | 0.79     | 0.76      | 0.78   | 0.77     |
-| Random Forest  | 0.83    | 0.79     | 0.74      | 0.75   | 0.75     |
+## Önemli sonuçlar (özet)
 
-### Optimal Decision Threshold
-![Threshold Optimization](reports/threshold_optimization.png)  
-*Optimal decision threshold at 0.31 balances precision (0.63) and recall (0.81)*
+| Model     | ROC-AUC | Doğruluk | Kesinlik | Duyarlılık | F1   |
+|-----------|---------|----------|----------|------------|------|
+| **XGBoost** | 0,85  | 0,79     | 0,76     | 0,78       | 0,77 |
+| Random Forest | 0,83 | 0,79  | 0,74     | 0,75       | 0,75 |
 
-### Feature Importance
-![Feature Importance](reports/feature_importance_comparison.png)  
-*Glucose levels, BMI, and Age are the strongest predictors of diabetes risk*
+Eşik optimizasyonu ve grafikler için `reports/` klasörüne bakın.
 
-### ROC Curve Comparison
-![ROC Curves](reports/roc_comparison.png)  
-*XGBoost shows marginally better performance than Random Forest*
+## Katkı
 
-## Contributing
+1. Depoyu çatallayın (fork)
+2. Özellik dalı oluşturun (`git checkout -b feature/YeniOzellik`)
+3. Değişiklikleri işleyin (`git commit -m 'Açıklama'`)
+4. Dalı gönderin (`git push origin feature/YeniOzellik`)
+5. Pull Request açın
 
-Contributions are welcome! Please follow these steps:
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
+## Lisans
+MIT Lisansı. Ayrıntılar için `LICENSE` dosyasına bakın.

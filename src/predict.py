@@ -34,7 +34,7 @@ class DiabetesPredictor:
         elif isinstance(features, list):
             input_data = pd.DataFrame([features], columns=self.feature_names)
         else:
-            raise ValueError("Input must be list or dictionary")
+            raise ValueError("Girdi list veya sözlük olmalıdır")
         
         # Add clinical features
         input_data = create_clinical_features(input_data)
@@ -56,7 +56,7 @@ class DiabetesPredictor:
         try:
             import shap
         except ImportError:
-            print("SHAP not installed. Install with: pip install shap")
+            print("SHAP yüklü değil. Kurulum: pip install shap")
             return None
         
         # Prepare input
@@ -94,13 +94,12 @@ if __name__ == "__main__":
     
     # Get prediction
     risk = predictor.predict(patient)
-    print(f"Diabetes risk: {risk:.1%}")
+    print(f"Diyabet riski (olasılık): {risk:.1%}")
     
-    # Get explanation
     explanation = predictor.explain_prediction(patient)
     if explanation:
-        print("\nPrediction Explanation:")
+        print("\nTahmin açıklaması (SHAP):")
         for feature, value in explanation['shap_values'].items():
             print(f"{feature}: {value:.4f}")
-        print(f"Base value: {explanation['base_value']:.4f}")
-        print(f"Final prediction: {explanation['prediction']:.4f}")
+        print(f"Temel değer: {explanation['base_value']:.4f}")
+        print(f"Son tahmin: {explanation['prediction']:.4f}")

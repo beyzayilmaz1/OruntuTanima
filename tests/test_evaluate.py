@@ -18,7 +18,7 @@ def test_evaluate_model_output(trained_model, sample_train_data, tmp_path):
     output = f.getvalue()
     
     # Check printed metrics
-    assert "Test Model Performance:" in output
+    assert "Test Model performansı:" in output
     assert "ROC AUC:" in output
     assert "precision" in output
     

@@ -62,23 +62,23 @@ def train_model(data_path, model_type='random_forest', save_path='models/', cali
     cal_suffix = f"_cal_{calibrate_method}" if calibrate_method else ""
     out_name = f"diabetes_{model_type}{cal_suffix}.pkl"
     joblib.dump(model, f"{save_path}/{out_name}")
-    print(f"Model trained and saved to {save_path}/{out_name}")
+    print(f"Model eğitildi ve kaydedildi: {save_path}/{out_name}")
     
     # Return test set for evaluation
     return model, X_test, y_test
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description='Train diabetes prediction model')
+    parser = argparse.ArgumentParser(description='Diyabet tahmin modeli eğitimi')
     parser.add_argument('--data', type=str, default='data/diabetes.csv',
-                        help='Path to diabetes dataset')
+                        help='diabetes.csv dosya yolu')
     parser.add_argument('--model', type=str, default='random_forest',
                         choices=['random_forest', 'xgboost', 'logistic_regression'],
-                        help='Model type to train')
+                        help='Eğitilecek model türü')
     parser.add_argument('--output', type=str, default='models/',
-                        help='Output directory for model')
+                        help='Modelin kaydedileceği klasör')
     parser.add_argument('--calibrate', type=str, default=None,
                         choices=['sigmoid', 'isotonic'],
-                        help='Optional: post-hoc calibration (omit flag for uncalibrated model)')
+                        help='İsteğe bağlı: olasılık kalibrasyonu (sigmoid/isotonic); verilmezse kalibrasyonsuz')
     
     args = parser.parse_args()
     

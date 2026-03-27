@@ -16,11 +16,10 @@ def evaluate_model(model, X_test, y_test, model_name="Model", save_path="reports
     y_proba = model.predict_proba(X_test)[:, 1]
 
     cal_metrics = calibration_metrics(y_test, y_proba)
-    print(f"Brier score: {cal_metrics['brier_score_loss']:.4f} (lower is better)")
-    print(f"Log loss: {cal_metrics['log_loss']:.4f} (lower is better)")
+    print(f"Brier skoru: {cal_metrics['brier_score_loss']:.4f} (düşük daha iyi)")
+    print(f"Log kaybı: {cal_metrics['log_loss']:.4f} (düşük daha iyi)")
     
-    # Classification report
-    print(f"\n{model_name} Performance:")
+    print(f"\n{model_name} performansı:")
     print(classification_report(y_test, y_pred))
     print(f"ROC AUC: {roc_auc_score(y_test, y_proba):.4f}")
 
@@ -36,11 +35,11 @@ def evaluate_model(model, X_test, y_test, model_name="Model", save_path="reports
     plt.figure(figsize=(8, 6))
     cm = confusion_matrix(y_test, y_pred)
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
-                xticklabels=['Non-diabetic', 'Diabetic'],
-                yticklabels=['Non-diabetic', 'Diabetic'])
-    plt.title(f'{model_name} Confusion Matrix')
-    plt.xlabel('Predicted')
-    plt.ylabel('Actual')
+                xticklabels=['Diyabet yok', 'Diyabet'],
+                yticklabels=['Diyabet yok', 'Diyabet'])
+    plt.title(f'{model_name} — karışıklık matrisi')
+    plt.xlabel('Tahmin')
+    plt.ylabel('Gerçek')
     plt.tight_layout()
     plt.savefig(f"{save_path}/{safe_name}_confusion_matrix.png", dpi=300)
     plt.close()
@@ -51,9 +50,9 @@ def evaluate_model(model, X_test, y_test, model_name="Model", save_path="reports
     plt.plot(fpr, tpr, label=f'{model_name} (AUC = {roc_auc_score(y_test, y_proba):.2f})', 
              linewidth=2)
     plt.plot([0, 1], [0, 1], 'k--', linewidth=1.5)
-    plt.xlabel('False Positive Rate')
-    plt.ylabel('True Positive Rate')
-    plt.title(f'ROC Curve - {model_name}')
+    plt.xlabel('Yanlış pozitif oranı')
+    plt.ylabel('Doğru pozitif oranı')
+    plt.title(f'ROC eğrisi — {model_name}')
     plt.legend(loc='lower right')
     plt.grid(alpha=0.3)
     plt.savefig(f"{save_path}/{safe_name}_roc_curve.png", dpi=300)
@@ -63,9 +62,9 @@ def evaluate_model(model, X_test, y_test, model_name="Model", save_path="reports
     plt.figure(figsize=(10, 6))
     precision, recall, _ = precision_recall_curve(y_test, y_proba)
     plt.plot(recall, precision, label=model_name, linewidth=2)
-    plt.xlabel('Recall')
-    plt.ylabel('Precision')
-    plt.title(f'Precision-Recall Curve - {model_name}')
+    plt.xlabel('Duyarlılık (Recall)')
+    plt.ylabel('Kesinlik (Precision)')
+    plt.title(f'Kesinlik–Duyarlılık eğrisi — {model_name}')
     plt.legend(loc='upper right')
     plt.grid(alpha=0.3)
     plt.savefig(f"{save_path}/{safe_name}_pr_curve.png", dpi=300)
@@ -76,8 +75,8 @@ def evaluate_model(model, X_test, y_test, model_name="Model", save_path="reports
         plt.figure(figsize=(12, 8))
         importance = pd.Series(model.feature_importances_, index=X_test.columns)
         importance.sort_values().plot(kind='barh', color='skyblue')
-        plt.title(f'{model_name} Feature Importance')
-        plt.xlabel('Importance Score')
+        plt.title(f'{model_name} — özellik önemleri')
+        plt.xlabel('Önem skoru')
         plt.savefig(f"{save_path}/{safe_name}_feature_importance.png", dpi=300)
         plt.close()
     
@@ -117,8 +116,8 @@ def compare_models(results_dict, save_path="reports/figures/"):
         values = [comparison[model][metric] for model in comparison]
         plt.plot(list(comparison.keys()), values, 'o-', label=metric)
     
-    plt.title('Model Performance Comparison')
-    plt.ylabel('Score')
+    plt.title('Model performans karşılaştırması')
+    plt.ylabel('Skor')
     plt.ylim(0.5, 1.0)
     plt.legend()
     plt.grid(alpha=0.3)

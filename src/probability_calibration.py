@@ -35,7 +35,7 @@ def plot_calibration_curve(y_true, y_proba, name, save_path):
     CalibrationDisplay.from_predictions(
         y_true, y_proba, ax=ax, name=name, color="steelblue"
     )
-    ax.set_title(f"Calibration curve — {name}")
+    ax.set_title(f"Kalibrasyon eğrisi — {name}")
     plt.tight_layout()
     plt.savefig(save_path, dpi=300)
     plt.close()
@@ -60,7 +60,7 @@ def plot_calibration_comparison(y_true, proba_by_name, save_path):
             name=name,
             color=colors[i % len(colors)],
         )
-    ax.set_title("Calibration comparison (reliability diagrams)")
+    ax.set_title("Kalibrasyon karşılaştırması (güvenilirlik diyagramları)")
     plt.tight_layout()
     plt.savefig(save_path, dpi=300)
     plt.close()
